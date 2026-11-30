@@ -16,39 +16,20 @@
       --accent-hover: #dfa94b;
       --accent-soft: rgba(201, 154, 72, 0.14);
       --ok: #58b882;
+      --err: #e06c75;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 24px 16px 64px;
-      background:
-        radial-gradient(circle at top, rgba(201, 154, 72, 0.09), transparent 45%),
-        var(--bg);
+      background: radial-gradient(circle at top, rgba(201, 154, 72, 0.09), transparent 45%), var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       line-height: 1.5;
     }
-
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    header {
-      margin-bottom: 20px;
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-      letter-spacing: 0.02em;
-      color: var(--accent);
-    }
-
+    .container { max-width: 820px; margin: 0 auto; }
+    header { margin-bottom: 20px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 3.5vw, 2.2rem); color: var(--accent); }
     .rules-box {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -57,7 +38,6 @@
       padding: 16px 20px;
       margin-bottom: 24px;
     }
-
     .rules-title {
       margin: 0 0 10px;
       font-size: 0.85rem;
@@ -66,26 +46,9 @@
       color: var(--accent);
       font-weight: 700;
     }
-
-    .rules-box p {
-      margin: 6px 0;
-      color: var(--text);
-      font-size: 0.96rem;
-    }
-
-    .rules-box p.sub {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 22px;
-    }
-
+    .rules-box p { margin: 6px 0; font-size: 0.96rem; }
+    .rules-box p.sub { color: var(--muted); font-size: 0.9rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 22px; }
     button {
       cursor: pointer;
       border: none;
@@ -93,39 +56,15 @@
       font-size: 1rem;
       font-weight: 600;
       padding: 13px 22px;
-      transition: transform 0.08s ease, background-color 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.08s ease, background-color 0.15s ease;
     }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #111318;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-secondary {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .copy-status {
-      font-size: 0.9rem;
-      color: var(--ok);
-      min-height: 1.2em;
-    }
-
+    button:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #111318; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .copy-status { font-size: 0.9rem; color: var(--ok); min-height: 1.2em; }
+    .copy-status.is-error { color: var(--err); }
     .ticket {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -135,24 +74,9 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
-
-    @media (max-width: 600px) {
-      .ticket {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .slot {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 14px 16px;
-    }
-
-    .slot.wide {
-      grid-column: 1 / -1;
-    }
-
+    @media (max-width: 600px) { .ticket { grid-template-columns: 1fr; } }
+    .slot { background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 14px 16px; }
+    .slot.wide { grid-column: 1 / -1; }
     .slot-label {
       font-size: 0.78rem;
       text-transform: uppercase;
@@ -161,27 +85,10 @@
       margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
-      gap: 8px;
     }
-
-    .slot-num {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .slot-value {
-      font-size: 1.08rem;
-      font-weight: 500;
-      color: var(--text);
-      word-break: break-word;
-    }
-
-    .hint {
-      margin-top: 18px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-align: center;
-    }
+    .slot-num { color: var(--accent); font-weight: 700; }
+    .slot-value { font-size: 1.08rem; font-weight: 500; word-break: break-word; }
+    .hint { margin-top: 18px; font-size: 0.85rem; color: var(--muted); text-align: center; }
   </style>
 </head>
 <body>
@@ -190,12 +97,12 @@
       <h1>Генератор талонов</h1>
     </header>
 
-    <section class="rules-box" aria-label="Условия использования">
+    <section class="rules-box">
       <div class="rules-title">Правила и условия</div>
-      <p><strong>Выдача:</strong> по нажатию кнопки выпадают 4 ключа. Два персонажа, стиль, первое предложение. Берёте минимум три ключа. Иди дерзайте, пишите с учетом всех четырех.</p>
+      <p><strong>Выдача:</strong> по нажатию кнопки выпадают 4 параметра из 4 разных колонок (диапазон от 1 до 50). Берёте минимум три параметра или все четыре и будь что будет.</p>
       <p><strong>Объём:</strong> минимальный порог — <strong>100 слов</strong>.</p>
       <p><strong>Местоимения:</strong> менять гендерные местоимения в первом предложении из генератора под персонажей можно и нужно.</p>
-      <p class="sub">Если выпадают одинаковые персонажи в двух слотах — генератор автоматически перекидывает второй слот, чтобы дуэт оставался дуэтом :з</p>
+      <p class="sub">Если выпадают одинаковые персонажи в двух слотах — генератор автоматически перекидывает второй слот, чтобы дуэт оставался дуэтом.</p>
     </section>
 
     <div class="controls">
@@ -204,141 +111,55 @@
       <span id="copyStatus" class="copy-status" role="status" aria-live="polite"></span>
     </div>
 
-    <main id="ticket" class="ticket" aria-live="polite">
+    <main class="ticket">
       <div class="slot">
         <div class="slot-label"><span>Персонаж 1</span><span id="num1" class="slot-num">—</span></div>
         <div id="val1" class="slot-value">Нажми «Вытянуть талон»</div>
       </div>
-
       <div class="slot">
         <div class="slot-label"><span>Персонаж 2</span><span id="num2" class="slot-num">—</span></div>
         <div id="val2" class="slot-value">Нажми «Вытянуть талон»</div>
       </div>
-
-      <div class="slot">
+      <div class="slot wide">
         <div class="slot-label"><span>закос под </span><span id="num3" class="slot-num">—</span></div>
         <div id="val3" class="slot-value">Нажми «Вытянуть талон»</div>
       </div>
-
       <div class="slot wide">
         <div class="slot-label"><span>первое предложение</span><span id="num4" class="slot-num">—</span></div>
         <div id="val4" class="slot-value">Нажми «Вытянуть талон»</div>
       </div>
     </main>
 
-    <div class="hint">
-      Совет: для удобства заброса талона в буфер есть кнопка «Скопировать».
-    </div>
+    <div class="hint">Совет: можно нажать «Скопировать для чата» и вставить готовый талон прямо в Discord.</div>
   </div>
 
   <script>
     const CHARS = [
-      "Ксавьер",
-      "Ирремерис",
-      "Октавиана",
-      "Ахиллеас",
-      "Мэйв",
-      "Маражай",
-      "Иокаста",
-      "Теодора",
-      "Гордей Скатов",
-      "Стелла",
-      "Калькасар",
-      "Хейнрикс",
-      "Кассия",
-      "Оптикон-22",
-      "Соломон",
-      "Вигдис",
-      "Эоганн",
-      "Равор",
-      "Чорда",
-      "Кибелла",
-      "Танакия",
-      "Абеляр",
-      "Паскаль",
-      "Иеронимус",
-      "Вистенца Вьятт",
-      "Кунрад",
-      "Фроше",
-      "Вольный Торговец",
-      "Инскрибия",
-      "Номос",
-      "Джай",
-      "Арджента",
-      "Ризза",
-      "Назракей",
-      "Каллигос",
-      "Авель",
-      "эльдары с Йандена",
-      "Тервантьяс",
-      "Монтег",
-      "Уралон",
-      "сироты",
-      "Идира",
-      "маршал Стракс",
-      "хаосмарины из Черного Легиона",
-      "Ирлиэт",
-      "Гордей Скатов",
-      "Данрок",
-      "Ульфар",
-      "Коллектив Амарнат",
-      "Ноктюрн"
+      "Ксавьер", "Ирремерис", "Октавиана", "Ахиллеас", "Мэйв",
+      "Маражай", "Иокаста", "Теодора", "Гордей Скатов", "Стелла",
+      "Калькасар", "Хейнрикс", "Кассия", "Оптикон-22", "Соломон",
+      "Вигдис", "Эоганн", "Равор", "Чорда", "Кибелла",
+      "Танакия", "Абеляр", "Паскаль", "Иеронимус", "Вистенца Вьятт",
+      "Кунрад", "Фроше", "Вольный Торговец", "Инскрибия", "Номос",
+      "Джай", "Арджента", "Ризза", "Назракей", "Каллигос",
+      "Авель", "эльдары с Йандена", "Тервантьяс", "Монтег", "Уралон",
+      "сироты", "Идира", "маршал Стракс", "хаосмарины из Черного Легиона", "Ирлиэт",
+      "Гордей Скатов", "Данрок", "Ульфар", "Коллектив Амарнат", "Ноктюрн"
     ];
 
     const STYLES = [
-      "хоррор",
-      "протокол",
-      "первый фанфик школьника",
-      "хоррор", 
-      "протокол", 
-      "первый фанфик школьника", 
-      "индийский фильм", 
-      "вестерн",
-      "боевик категории б", 
-      "научную фантастику", 
-      "фентази", 
-      "любовный роман в мягкой обложке",
-      "разочарованный отзыв на маркетплейсе", 
-      "потраченный перевод от «Фаргус»", 
-      "детскую сказку",
-      "бессвязный рассказ алкоголика", 
-      "претенциозный эротический роман", 
-      "пространный рецепт на сайте Поваренок",
-      "новостную заметку", 
-      "нуарный детектив", 
-      "сатиру", 
-      "роман-антиутопию", 
-      "новеллу с попаданцами",
-      "аниме", 
-      "«жестокую голактику»", 
-      "эпос", 
-      "Чехова", 
-      "дарк", 
-      "научпоп", 
-      "Даниила Хармса",
-      "лит-РПГ", 
-      "копипасту с Двача", 
-      "фильм Нолана", 
-      "отзыв на Стиме", 
-      "подводки к рекламной интеграции",
-      "болтерпорно", 
-      "фудпорно", 
-      "порно", 
-      "комментарий, сделанный закадровым голосом Николая Дроздова",
-      "текст песни группы «Кровосток»", 
-      "поток сознания", 
-      "лог из игры", 
-      "омегаверс",
-      "роман, получивший Букеровскую премию", 
-      "историю переписки в чате", 
-      "пьесу", 
-      "тру-крайм",
-      "Паустовского", 
-      "рассказ Лавкрафта", 
-      "речь техножреца", 
-      "без закоса! с кроссовером ДХ",
-      "сонет Шекспира", 
-      "гекзаметр"
+      "хоррор", "протокол", "первый фанфик школьника", "индийский фильм", "вестерн",
+      "боевик категории б", "научную фантастику", "фентази", "любовный роман в мягкой обложке",
+      "разочарованный отзыв на маркетплейсе", "потраченный перевод от «Фаргус»", "детскую сказку",
+      "бессвязный рассказ алкоголика", "претенциозный эротический роман", "пространный рецепт на сайте Поваренок",
+      "новостную заметку", "нуарный детектив", "сатиру", "роман-антиутопию", "новеллу с попаданцами",
+      "аниме", "«жестокую голактику»", "эпос", "Чехова", "дарк", "научпоп", "Даниила Хармса",
+      "лит-РПГ", "копипасту с Двача", "фильм Нолана", "отзыв на Стиме", "подводки к рекламной интеграции",
+      "болтерпорно", "фудпорно", "порно", "комментарий, сделанный закадровым голосом Николая Дроздова",
+      "текст песни группы «Кровосток»", "поток сознания", "лог из игры", "омегаверс",
+      "роман, получивший Букеровскую премию", "историю переписки в чате", "пьесу", "тру-крайм",
+      "Паустовского", "рассказ Лавкрафта", "речь техножреца", "без закоса! с кроссовером ДХ",
+      "сонет Шекспира", "гекзаметр"
     ];
 
     const SENTENCES = [
@@ -395,6 +216,20 @@
     ];
 
     let currentTicket = null;
+    let statusTimer = null;
+
+    function setStatus(message, isError = false) {
+      const statusEl = document.getElementById("copyStatus");
+      statusEl.textContent = message;
+      statusEl.classList.toggle("is-error", isError);
+      clearTimeout(statusTimer);
+      if (message) {
+        statusTimer = setTimeout(() => {
+          statusEl.textContent = "";
+          statusEl.classList.remove("is-error");
+        }, 2500);
+      }
+    }
 
     function randIndex(max) {
       return Math.floor(Math.random() * max);
@@ -426,24 +261,63 @@
       document.getElementById("val3").textContent = currentTicket.v3;
       document.getElementById("num4").textContent = "#" + currentTicket.n4;
       document.getElementById("val4").textContent = currentTicket.v4;
-      document.getElementById("copyStatus").textContent = "";
+      setStatus("");
+    }
+
+    function fallbackCopyText(text) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.top = "-9999px";
+      area.style.left = "-9999px";
+      document.body.appendChild(area);
+      area.focus();
+      area.select();
+      area.setSelectionRange(0, area.value.length);
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(area);
+      return ok;
     }
 
     function copyTicket() {
-      const statusEl = document.getElementById("copyStatus");
-      if (!currentTicket) return;
-      const text =
-        "Персонаж 1 (" + currentTicket.n1 + "): " + currentTicket.v1 + "\n" +
-        "Персонаж 2 (" + currentTicket.n2 + "): " + currentTicket.v2 + "\n" +
-        "закос под  (" + currentTicket.n3 + "): " + currentTicket.v3 + "\n" +
-        "первое предложение (" + currentTicket.n4 + "): " + currentTicket.v4;
+      if (!currentTicket) {
+        setStatus("Сначала вытяни талон", true);
+        return;
+      }
 
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(function() {
-          statusEl.textContent = "Скопировано";
-        });
+      const text = [
+        `Персонаж 1 (#${currentTicket.n1}): ${currentTicket.v1}`,
+        `Персонаж 2 (#${currentTicket.n2}): ${currentTicket.v2}`,
+        `закос под (#${currentTicket.n3}): ${currentTicket.v3}`,
+        `первое предложение (#${currentTicket.n4}): ${currentTicket.v4}`
+      ].join("\n");
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(
+          () => setStatus("Скопировано в буфер"),
+          () => {
+            if (fallbackCopyText(text)) {
+              setStatus("Скопировано в буфер");
+            } else {
+              setStatus("Не удалось скопировать — скопируй вручную", true);
+            }
+          }
+        );
+      } else if (fallbackCopyText(text)) {
+        setStatus("Скопировано в буфер");
+      } else {
+        setStatus("Не удалось скопировать — скопируй вручную", true);
       }
     }
+
+    document.getElementById("generateBtn").addEventListener("click", generateTicket);
+    document.getElementById("copyBtn").addEventListener("click", copyTicket);
 
     generateTicket();
   </script>
